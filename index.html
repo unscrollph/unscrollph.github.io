@@ -116,7 +116,8 @@ input,textarea,select{background:#fff!important}
 <div class="total"><span>Total</span><span id="gt">₱0</span></div>
 <label for="nm">Full name</label><input id="nm" autocomplete="name">
 <label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel">
-<label for="em">Email (optional, for an order confirmation)</label><input id="em" type="email" autocomplete="email">
+<label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email">
+<div class="note" style="margin-top:4px">We’ll use your email to send order updates and your tracking number.</div>
 <label for="src">Order source</label><select id="src"><option value="">Choose one</option><option>TikTok</option><option>Instagram</option><option>Facebook</option></select>
 <label for="ad">Complete delivery address (Street, Brgy, City, Province)</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea>
 <label for="zn">Shipping area</label><select id="zn"></select>
@@ -185,7 +186,7 @@ var P=[
 {id:"daily-verse",n:"Daily Verse",img:IMGV,c:"Planners & Trackers",p:70,d:"A daily verse to reflect on.",e:"📖",k:"#cdd3ee"},
 {id:"blank-notebook",n:"Blank Notebook",img:IMGN,c:"Notebooks",p:60,d:"A simple blank notebook for notes and sketches.",e:"📓",k:"#c6d4d9"}
 ];
-function canAdd(i){var x=P[i];if(x.s===undefined)return true;var n=0;Object.keys(cart).forEach(function(k){if(cart[k].i==i)n+=cart[k].q});return n<x.s}
+function canAdd(i){var x=P[i];if(x.s===undefined)return true;var n=0,pl=x.pl||x.id;Object.keys(cart).forEach(function(k){var y=P[cart[k].i];if((y.pl||y.id)==pl)n+=cart[k].q});return n<x.s}
 function stk(x){if(x.s===undefined)return '';return x.s<=0?'<div class="stk out">Sold out</div>':(x.s<=5?'<div class="stk low">Only '+x.s+' left</div>':'<div class="stk">In stock</div>')}
 function addBtn(x,i){return x.s!==undefined&&x.s<=0?'<button class="add" disabled>Sold out</button>':'<button class="add" data-i="'+i+'">Add</button>'}
 function L(k){var c=cart[k],x=P[c.i],v=x.v&&x.v[c.vi],o=x.o&&x.o[c.oi],o2=x.o2&&x.o2[c.pi];return {q:c.q,p:v?v[1]:x.p,n:x.n+(v?" – "+v[0]:"")+(o2?" ("+o2+")":"")+(o?" ("+o+")":"")}}
@@ -266,7 +267,7 @@ function done(d){
  else{h+='<h3>Pay with GCash</h3><img class="qr" src="'+esc(CFG.QR_IMAGE||"gcash-qr.png")+'" alt="GCash QR code" onerror="this.style.display=\'none\'"><p class="note" style="text-align:center">'+esc(p.name||"")+' '+esc(p.number||"")+'</p><ol><li>Open GCash and scan the QR code (or send to the number above).</li><li>Pay exactly <b>'+fmt(o.total)+'</b>.</li><li>Take a screenshot of your payment receipt.</li><li>Send the screenshot and your order number <b>'+esc(o.orderNumber)+'</b> to us on IG, Facebook or TikTok (@unscrollph).</li><li>We’ll verify your payment and update you. Your order stays “Payment Pending” until then.</li></ol>'}
  h+='<div class="actions"><button class="s" id="cfc" type="button">Copy order details</button><button class="s" id="cfp" type="button">Print / save</button><button class="p" id="cfx" type="button">Back to shop</button></div><div id="cfm" class="note"></div>';
  $("cfb").innerHTML=h;$("cf").hidden=false;$("cf").scrollTop=0}
-function applyCfg(c){try{(c.products||[]).forEach(function(r){for(var i=0;i<P.length;i++)if(P[i].id==r.id){if(isFinite(+r.price))P[i].p=+r.price;if(r.active===false)P[i].s=0;else if(P[i].s===0)delete P[i].s}});if(c.zones&&c.zones.length)Z=c.zones.map(function(z){return {id:z.id,n:z.name,fee:(z.fee===null||z.fee==="")?null:+z.fee}})}catch(e){}grid();fillZones()}
+function applyCfg(c){try{(c.products||[]).forEach(function(r){for(var i=0;i<P.length;i++)if(P[i].id==r.id){if(isFinite(+r.price))P[i].p=+r.price;P[i].pl=r.pool||r.id;if(r.active===false)P[i].s=0;else if(r.left!=null)P[i].s=Math.max(0,+r.left);else delete P[i].s}});if(c.zones&&c.zones.length)Z=c.zones.map(function(z){return {id:z.id,n:z.name,fee:(z.fee===null||z.fee==="")?null:+z.fee}})}catch(e){}grid();fillZones()}
 $("go").addEventListener("click",function(){var e=check();if(e.length){$("msg").textContent=e.join("\n");return}$("msg").textContent="";openReview()});
 $("copy").addEventListener("click",function(){cp($("msg"))});
 $("rvc").addEventListener("click",function(){cp($("rve"))});
