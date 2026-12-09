@@ -249,7 +249,7 @@ function openReview(){
  h+='<div class="box"><b>'+esc(c.name)+'</b><br>'+esc(c.phone)+(c.email?'<br>'+esc(c.email):'')+'<br>Order source: '+esc(c.source)+'<br>'+esc(c.address)+(c.notes?'<br>Notes: '+esc(c.notes):'')+'</div>';
  h+='<p class="note">'+(t.fee==null?"We’ll message you the shipping fee and your final total before you pay.":"After you submit, you’ll see our GCash QR code to pay the total above.")+'</p>';
  $("rvb").innerHTML=h;$("rve").textContent="";$("rv").hidden=false}
-function busy(b){$("sub").disabled=b;$("edit").disabled=b;$("sub").textContent=b?"Submitting…":"Submit order"}
+function busy(b){$("sub").disabled=b;$("edit").disabled=b;$("sub").textContent=b?"Submitting… please wait":"Submit order"}
 function submitOrder(){
  if(!okApi){$("rve").textContent="Online ordering isn’t switched on yet. Please tap “Copy order summary instead” and send it to us in a DM.";return}
  if(!rid)rid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("r"+Date.now()+Math.random().toString(36).slice(2));
